@@ -1,4 +1,3 @@
-
 #include <iostream>
 
 class Node {
@@ -48,7 +47,7 @@ public:
         return size_;
     }
 
-    // 到达尾节点后重新返回头节点
+    
     Node* getNext(Node* node) {
         if (node == NULL) {
             return NULL;
@@ -56,13 +55,13 @@ public:
         return node->next == NULL ? head : node->next;
     }
 
-    // 删除指定节点，返回下一位报数者
+    
     Node* remove(Node* node) {
         if (node == NULL || head == NULL) {
             return NULL;
         }
 
-        // 删除头节点
+        
         if (node == head) {
             head = head->next;
             size_--;
@@ -82,7 +81,7 @@ public:
         }
 
         if (current != NULL) {
-            // 删除之前保存下一个报数者
+            
             Node* nextNode = getNext(node);
 
             current->next = node->next;
@@ -134,24 +133,24 @@ int main() {
         Node* current = list.getHead();
 
         while (!list.empty()) {
-            // 报数到 n
+            
             int steps = (n - 1) % list.size();
 
             for (int i = 0; i < steps; i++) {
                 current = list.getNext(current);
             }
 
-            // 保存出列者编号
+            
             int value = current->value;
 
-            // 删除节点，返回下一位报数者
+            
             current = list.remove(current);
 
-            // 出列者进入新队列
+            
             newlist.addLast(value);
         }
 
-        // 交换链表
+        
         list.swap(newlist);
     }
 
